@@ -1,1 +1,6 @@
-{}
+{
+  "logo": {
+    "src": "/branding/bearingpoint-logo.png",
+    "alt": "BearingPoint"
+  }
+}

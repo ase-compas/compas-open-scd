@@ -57,25 +57,6 @@ export class CompasLayout extends OscdLayout {
   static styles = css`
     ${OscdLayout.styles}
 
-    #compas-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-    }
-    #app-title {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: Roboto, sans-serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--oscd-internal-nav-primary-text);
-      white-space: nowrap;
-      pointer-events: none;
-    }
     :host([hide-editor-tabs]) oscd-menu-tabs {
       display: none !important;
     }
@@ -101,41 +82,6 @@ export class CompasLayout extends OscdLayout {
 
   private onUserInfo(event: UserInfoEvent) {
     this.username = event.detail.name;
-  }
-
-  protected renderTitle(): TemplateResult {
-    return this.componentHtml`
-      <div slot="title">
-        <span id="app-title">${this.docName}</span>
-      </div>
-    `;
-  }
-
-  protected renderHeader(): TemplateResult {
-    return this.componentHtml`
-      <mwc-top-app-bar-fixed>
-        <mwc-icon-button
-          icon="menu"
-          label="Menu"
-          slot="navigationIcon"
-          @click=${() => ((this as any).menuUI.open = true)}
-        ></mwc-icon-button>
-        <div slot="title" id="title" style="display: flex; flex-direction: row; align-items: center; width: 50vw;">
-          <img
-            src="/bearingpoint.bdegree.logo.png"
-            alt="BearingPoint B°"
-            style="height: 30px; width: auto;"
-          />
-          <img
-            src="/bearingpoint.logo.png"
-            alt="BearingPoint"
-            style="height: 25px; width: auto; margin-top: 4px; margin-left: 0.6rem;"
-          />
-        </div>
-        ${this.renderTitle()}
-        ${this.renderActionItems()}
-      </mwc-top-app-bar-fixed>
-    `;
   }
 
   protected renderPluginContent(plugin: RenderAblePlugin): TemplateResult {

@@ -40,14 +40,25 @@ describe('CompasLayout editor tabs', () => {
     await element.updateComplete;
   }
 
-  it('preserves the BearingPoint header branding and title layout', () => {
-    const logos = element.shadowRoot!.querySelectorAll('img');
-    expect(Array.from(logos, logo => logo.getAttribute('src'))).to.deep.equal([
-      '/bearingpoint.bdegree.logo.png',
-      '/bearingpoint.logo.png',
-    ]);
-    const title = element.shadowRoot!.querySelector<HTMLElement>('#app-title')!;
-    expect(getComputedStyle(title).position).to.equal('absolute');
+  it('uses the core header without hard-coded logos', () => {
+    expect(element.shadowRoot!.querySelector('header.app-bar')).to.exist;
+    expect(element.shadowRoot!.querySelector('mwc-top-app-bar-fixed')).to.not
+      .exist;
+    expect(element.shadowRoot!.querySelector('#title')).to.exist;
+    expect(element.shadowRoot!.querySelectorAll('img')).to.have.length(0);
+  });
+
+  it('ships a customer branding config pointing to an existing logo', async () => {
+    const { default: config } = await import(
+      '../../../public/conf/customer-branding.json'
+    );
+    expect(config.logo).to.deep.equal({
+      src: '/branding/bearingpoint-logo.png',
+      alt: 'BearingPoint',
+    });
+    const logo = await fetch(`/public${config.logo.src}`);
+    expect(logo.ok).to.be.true;
+    expect(logo.headers.get('content-type')).to.contain('image/png');
   });
 
   it('hides and restores tabs for events bubbling from a plugin', async () => {
