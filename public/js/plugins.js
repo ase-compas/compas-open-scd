@@ -24,36 +24,28 @@ export const officialPlugins = [
     requireDoc: true,
   },
   {
-    name: 'Subscriber Message Binding (GOOSE)',
-    src: '/oscd-plugins/editors/GooseSubscriberMessageBinding.js',
+    name: 'Subscriber Message Binding',
+    src: '/oscd-plugins/editors/SubscriberMessageBinding.js',
     icon: 'link',
     activeByDefault: false,
     kind: 'editor',
     requireDoc: true,
   },
   {
-    name: 'Subscriber Data Binding (GOOSE)',
-    src: '/oscd-plugins/editors/GooseSubscriberDataBinding.js',
+    name: 'Subscriber Data Binding',
+    src: '/external-plugins/compas-oscd-plugins/oscd-subscriber-databinding/index.js',
     icon: 'link',
     activeByDefault: false,
     kind: 'editor',
     requireDoc: true,
   },
-  {
-    name: 'Subscriber Message Binding (SMV)',
-    src: '/oscd-plugins/editors/SMVSubscriberMessageBinding.js',
+    {
+    name: 'Subscriber Later Binding',
+    src: '/external-plugins/oscd-subscriber-later-binding/oscd-subscriber-later-binding.js',
     icon: 'link',
     activeByDefault: false,
     kind: 'editor',
-    requireDoc: true,
-  },
-  {
-    name: 'Subscriber Data Binding (SMV)',
-    src: '/oscd-plugins/editors/SMVSubscriberDataBinding.js',
-    icon: 'link',
-    activeByDefault: false,
-    kind: 'editor',
-    requireDoc: true,
+    requireDoc: true
   },
   {
     name: 'Communication',
@@ -96,6 +88,14 @@ export const officialPlugins = [
     requireDoc: true,
   },
   {
+    name: 'Publisher (Beta)',
+    src: '/external-plugins/compas-oscd-plugins/oscd-publisher/index.js',
+    icon: 'publish',
+    activeByDefault: false,
+    kind: 'editor',
+    requireDoc: true,
+  },
+  {
     name: 'Communication Explorer',
     src: '/external-plugins/oscd-plugins/communication-explorer/0.0.32/index.js',
     icon: 'lan',
@@ -118,14 +118,6 @@ export const officialPlugins = [
     activeByDefault: false,
     kind: 'editor',
     requireDoc: true,
-  },
-  {
-    name: 'Subscribe (Later Binding)',
-    src: '/external-plugins/oscd-subscriber-later-binding/oscd-subscriber-later-binding.js',
-    icon: 'link',
-    activeByDefault: false,
-    kind: 'editor',
-    requireDoc: true
   },
   {
     name: 'Template Update',
